@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Campus Explorer - Interactive College Tour</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas for Three.js rendering -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <h1>Campus Explorer</h1>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p id="loading-text">Initializing 3D environment...</p>
+            <p id="loading-detail" style="font-size: 0.8em; opacity: 0.7; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <!-- HUD/UI Container -->
+    <div id="hud" class="hud hidden">
+        <!-- Minimap -->
+        <div id="minimap-container" class="minimap-container">
+            <canvas id="minimap"></canvas>
+            <div class="minimap-label">Minimap</div>
+        </div>
+
+        <!-- Information Popup -->
+        <div id="info-popup" class="info-popup hidden">
+            <button class="popup-close">&times;</button>
+            <h3 id="popup-title">Building Name</h3>
+            <p id="popup-content">Building information goes here</p>
+            <div id="popup-actions" class="popup-actions"></div>
+        </div>
+
+        <!-- Floor Indicator -->
+        <div id="floor-indicator" class="floor-indicator">
+            <span class="fi-label">Floor:</span>
+            <span id="floor-number" class="fi-number">1</span>
+        </div>
+
+        <!-- Controls Info -->
+        <div class="controls-info">
+            <p><strong>WASD</strong> - Move | <strong>Mouse</strong> - Look | <strong>1-3</strong> - Change Floor</p>
+            <p><strong>Click</strong> - Interact | <strong>Shift</strong> - Sprint | <strong>Space</strong> - Jump</p>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status-message" class="status-message"></div>
+    </div>
+
+    <!-- Debug Tools (Optional - Open console to use) -->
+    <!-- Load debug utilities in browser console:
+         Copy js/debug-utils.js contents and paste in console
+         Then use: debugGameState(), teleportPlayer(), etc.
+         See QUICK_REFERENCE.md for all debug commands -->
+
+    <!-- Day/Night Toggle -->
+    <div class="day-night-toggle">
+        <button id="toggle-day-night" title="Toggle day/night">🌙</button>
+    </div>
+
+    <!-- Script imports -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

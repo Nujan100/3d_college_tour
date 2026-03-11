@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease-out;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.loading-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.loading-bar {
+    width: 300px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0%;
+    background: white;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+#loading-text {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+/* HUD Elements */
+.hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.hud.hidden {
+    display: none;
+}
+
+/* Minimap */
+.minimap-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 200px;
+    height: 200px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #4a9eff;
+    border-radius: 8px;
+    padding: 5px;
+    pointer-events: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.minimap-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 4px;
+}
+
+.minimap-label {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #4a9eff;
+    font-size: 0.75em;
+    font-weight: bold;
+}
+
+/* Information Popup */
+.info-popup {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #4a9eff;
+    border-radius: 8px;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    color: white;
+    font-size: 0.95em;
+    pointer-events: auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    z-index: 200;
+    transition: all 0.3s ease;
+}
+
+.info-popup.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(20px);
+}
+
+.info-popup h3 {
+    margin-bottom: 10px;
+    color: #4a9eff;
+    font-size: 1.2em;
+}
+
+.info-popup p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #4a9eff;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 0 5px;
+    transition: transform 0.2s ease;
+}
+
+.popup-close:hover {
+    transform: scale(1.2);
+}
+
+.popup-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.popup-actions button {
+    padding: 8px 16px;
+    background: #4a9eff;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: background 0.2s ease;
+}
+
+.popup-actions button:hover {
+    background: #3a8ee0;
+}
+
+/* Floor Indicator */
+.floor-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #4a9eff;
+    border-radius: 25px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 1em;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fi-label {
+    color: #4a9eff;
+    font-weight: bold;
+}
+
+.fi-number {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+/* Status Message */
+.status-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: #4a9eff;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 150;
+}
+
+.status-message.show {
+    opacity: 1;
+}
+
+/* Controls Info */
+.controls-info {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(74, 158, 255, 0.5);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: #ccc;
+    font-size: 0.75em;
+    line-height: 1.6;
+    max-width: 300px;
+    pointer-events: auto;
+}
+
+.controls-info p {
+    margin: 4px 0;
+}
+
+.controls-info strong {
+    color: #4a9eff;
+}
+
+/* Day/Night Toggle */
+.day-night-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    pointer-events: auto;
+    z-index: 150;
+}
+
+#toggle-day-night {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #4a9eff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#toggle-day-night:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .minimap-container {
+        width: 120px;
+        height: 120px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .controls-info {
+        font-size: 0.65em;
+        padding: 8px 12px;
+        bottom: 70px;
+    }
+
+    .info-popup {
+        max-width: 85%;
+        font-size: 0.85em;
+    }
+
+    .loading-content h1 {
+        font-size: 1.8em;
+    }
+
+    .loading-bar {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .minimap-container {
+        display: none;
+    }
+
+    .controls-info {
+        display: none;
+    }
+
+    .day-night-toggle {
+        top: 10px;
+        left: 10px;
+    }
+
+    #toggle-day-night {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+    }
+}
+
+/* Accessibility */
+button:focus {
+    outline: 2px solid #4a9eff;
+    outline-offset: 2px;
+}
+
+/* Smooth transitions */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
